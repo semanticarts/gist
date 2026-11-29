@@ -12,24 +12,25 @@ This document describes the Semantic Arts change and release management process 
 - Semantic Arts ontologists meet twice monthly to review and triage GitHub issues and plan releases. (Refer to [*Contributing*](./Contributing.md) for guidelines on submitting an issue.)
 - Issues are categorized in one of three ways:
   - **Will not implement**
-    - Add the reason in a comment. For duplicate issues, add the earlier issue number in the comment.
+    - If a duplicate, close the issue with the `Duplicate` status. You will be prompted to enter the issue it duplicates.
+    - Otherwise close the issue using the `Not planned` status.
   - **Will implement**
     - Smaller issues:
       - Assign an implementer.
       - Assign or re-assign priority, impact level, and effort level.
-      - Tentatively assign to a release project. May be reassigned to a later release project as needed. The assigned issue should be added to the "To Do (Assigned)" column of the project board.
-      - Determine and document the resolution to be implemented and apply the label `status: implementation specified`.
+      - Tentatively assign to a release project; it may be reassigned to a later release project as needed. The issue should be assigned `Todo` status.
+      - Determine and document the resolution to be implemented.
       - The assignee implements as specified and submits a PR. See [*Contributing*](./Contributing.md#submitting-a-pull-request-pr) for details.
     - To address larger, major, or broader issues (e.g., rewriting a portion of the ontology, revising all annotations), a small, ad hoc working group of volunteers will be formed.
-      - The issue is moved into the "To Do (Assigned)" column.
+      - The issue is assigned `Todo` status.
       - A group leader should be selected and assigned to the issue.
       - Each group determines their own work schedule and process. There is no deadline or target date for finalizing a proposal.
       - Once the group has developed a proposal, it will be submitted as a PR and presented during a biweekly meeting, in either order or simultaneously. This does *not* open up the entire work of the subgroup to be rehashed. If you have strong feelings about the issue you should join the working group.
       - The full group may propose revisions, which the small group will reconvene to consider but is not obligated to adopt.
       - Once the PR has been finalized and passed through the normal review process, it will be incorporated into the release schedule for either the next major or minor release as appropriate.
   - **Needs further review**
-    - This case is similar to the "will implement" case, in that an assignee is designated to carry the discussion forward at a subsequent meeting. The difference is that here it is not yet agreed whether or how the issue will be addressed. Labels are applied as above, including `status: in review`.
-- Fast-tracking. Some issues are small and non-controversial enough to bypass the group triage sessions. (This is admittedly not entirely objective.) These are labelled `fast-track` and put into the "To Do" column even if assigned. Anyone interested in implementing an unassigned, fast-tracked issue may self-assign the task.
+    - This case is similar to the "will implement" case, in that an assignee is designated to carry the discussion forward at a subsequent meeting. The difference is that here it is not yet agreed whether or how the issue will be addressed. Labels are applied as above.
+- Fast-tracking. Some issues are small and non-controversial enough to bypass the group triage sessions. These are labelled `status: fast track` and assigned status `Todo`. Anyone interested in implementing an unassigned, fast-tracked issue may self-assign the task.
 
 ## Workflow: Implementation, Pull Requests, and Merges
 
@@ -53,5 +54,5 @@ A minor or patch version should require only that the user update the version nu
 ## Release Schedule
 
 - **Major versions** are released approximately once per year.
-- **Minor versions** are released approximately once or twice between releases of major versions.
+- **Minor versions** are released approximately once or twice between major version releases.
 - **Patch versions** are released for urgent bug fixes.

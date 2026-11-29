@@ -57,7 +57,9 @@
 
 ### Issue Metadata
 
-- External contributors should not specify assignees, projects, or milestones, nor apply labels for priority, effort, etc. These are assigned during the internal review process.
+- We use the built-in GitHub status values and automations. New issues are assigned the status `Backlog` by default.
+- External contributors should not specify assignees, projects, milestones, or labels.
+- Internal contributors may assign the issue to a GitHub project and apply labels. See the available [labels and definitions](https://github.com/semanticarts/gist/labels). An issue should be assigned to the current project unless that is nearing completion and new issues are not being accepted; in that case it should be assigned to the following project. There may be two following open projects, one for the next major release and one for the next minor release. Assign the issue to the appropriate project based on its [impact level](./ChangeAndReleaseManagement#versions-and-version-numbering).
 
 ## Setting up the Local Repository
 
