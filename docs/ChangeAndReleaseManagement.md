@@ -13,7 +13,7 @@ This document describes the Semantic Arts change and release management process 
 - Issues are categorized in one of three ways:
   - **Will not implement**
     - If a duplicate, close the issue with the `Duplicate` status. You will be prompted to enter the issue it duplicates.
-    - Otherwise close the issue using the `Not planned` status.
+    - Otherwise close the issue using the `Not planned` status, indicating a reason in the comment.
   - **Will implement**
     - Smaller issues:
       - Assign an implementer.
@@ -54,5 +54,5 @@ A minor or patch version should require only that the user update the version nu
 ## Release Schedule
 
 - **Major versions** are released approximately once per year.
-- **Minor versions** are released approximately once or twice between major version releases.
+- **Minor versions** are released approximately once or twice between major versions.
 - **Patch versions** are released for urgent bug fixes.
