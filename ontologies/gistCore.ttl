@@ -953,7 +953,6 @@ gist:GovernedGeoRegion
 
 gist:GovernmentOrganization
 	a owl:Class ;
-	rdfs:subClassOf gist:Organization ;
 	owl:disjointWith gist:IntergovernmentalOrganization ;
 	owl:equivalentClass [
 		a owl:Class ;
