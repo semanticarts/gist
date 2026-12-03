@@ -303,4 +303,4 @@ actions:
     - "v*/*.md"
   rename:
     from: "(v[^/]+)/(.*)\\.md"
-    to: "\\g<1>/markdown-doc/\\g<2>"
+    to: "\\g<1>/markdown-doc/\\g<2>.md"
