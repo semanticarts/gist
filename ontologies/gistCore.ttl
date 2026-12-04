@@ -282,15 +282,15 @@ gist:Category
 		] ;
 	] ;
 	owl:AllDisjointClasses (
-		gist:UnitOfMeasure
-		gist:Template
 		gist:Event
-		gist:Organization
-		gist:Magnitude
+		gist:GeoSpatialObject
 		gist:KnowledgeConcept
+		gist:Magnitude
+		gist:Organization
+		gist:Template
 		gist:TemporalRelation
 		gist:TimeInterval
-		gist:GeoSpatialObject
+		gist:UnitOfMeasure
 	) ;
 	owl:disjointWith gist:PhysicalThing ;
 	skos:definition "A concept or label used to categorize other instances without specifying any formal semantics."^^xsd:string ;
