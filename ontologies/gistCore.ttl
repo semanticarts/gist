@@ -281,7 +281,18 @@ gist:Category
 			) ;
 		] ;
 	] ;
-	owl:disjointWith gist:Event ;
+	owl:AllDisjointClasses (
+		gist:Event
+		gist:GeoSpatialObject
+		gist:KnowledgeConcept
+		gist:Magnitude
+		gist:Organization
+		gist:Template
+		gist:TemporalRelation
+		gist:TimeInterval
+		gist:UnitOfMeasure
+	) ;
+	owl:disjointWith gist:PhysicalThing ;
 	skos:definition "A concept or label used to categorize other instances without specifying any formal semantics."^^xsd:string ;
 	skos:example "Tags used in folksonomies; formal definitions from other systems."^^xsd:string ;
 	skos:prefLabel "Category"^^xsd:string ;
@@ -393,10 +404,9 @@ gist:ContemporaryEvent
 gist:Content
 	a owl:Class ;
 	owl:disjointWith
-		gist:GeoPoint ,
-		gist:GeoRegion ,
+		gist:Event ,
+		gist:GeoSpatialObject ,
 		gist:Organization ,
-		gist:PhysicalIdentifiableItem ,
 		gist:PhysicalSubstance ,
 		gist:UnitOfMeasure
 		;
@@ -676,12 +686,6 @@ gist:EquipmentType
 
 gist:Event
 	a owl:Class ;
-	owl:disjointWith
-		gist:KnowledgeConcept ,
-		gist:Magnitude ,
-		gist:TimeInterval ,
-		gist:UnitOfMeasure
-		;
 	skos:definition "Something that occurs over a period of time, often characterized as an activity being carried out by some person, organization, or software application or brought about by natural forces."^^xsd:string ;
 	skos:example "A transaction, conference, baseball game, earthquake."^^xsd:string ;
 	skos:prefLabel "Event"^^xsd:string ;
@@ -974,8 +978,7 @@ gist:IntellectualProperty
 	owl:disjointWith
 		gist:Magnitude ,
 		gist:Organization ,
-		gist:PhysicalIdentifiableItem ,
-		gist:PhysicalSubstance ,
+		gist:PhysicalThing ,
 		gist:UnitOfMeasure
 		;
 	skos:definition "An intangible work, invention, or concept, independent of its being expressed in text, audio, video, image, or live performance. IP can also be tacit knowledge, know-how, or skill."^^xsd:string ;
@@ -992,8 +995,7 @@ gist:Intention
 	owl:disjointWith
 		gist:Magnitude ,
 		gist:Organization ,
-		gist:PhysicalIdentifiableItem ,
-		gist:PhysicalSubstance ,
+		gist:PhysicalThing ,
 		gist:UnitOfMeasure
 		;
 	skos:definition "A goal, desire, or aspiration."^^xsd:string ;
@@ -1024,13 +1026,7 @@ gist:IntergovernmentalOrganization
 
 gist:KnowledgeConcept
 	a owl:Class ;
-	owl:disjointWith
-		gist:LivingThing ,
-		gist:Magnitude ,
-		gist:Organization ,
-		gist:PhysicalThing ,
-		gist:UnitOfMeasure
-		;
+	owl:disjointWith gist:PhysicalThing ;
 	skos:definition "An abstract concept that arises from the distillation of experience. It is similar to a category but, rather than being a simple tag, it has rich structure."^^xsd:string ;
 	skos:example "Most domains will define a few subclasses, such as gene, protein, chemical, disease, subject matter, industry, method."^^xsd:string ;
 	skos:prefLabel "Knowledge Concept"^^xsd:string ;
@@ -1112,12 +1108,7 @@ gist:LivingThing
 gist:Magnitude
 	a owl:Class ;
 	rdfs:seeAlso gist:hasAccuracy ;
-	owl:disjointWith
-		gist:Organization ,
-		gist:PhysicalIdentifiableItem ,
-		gist:PhysicalSubstance ,
-		gist:UnitOfMeasure
-		;
+	owl:disjointWith gist:PhysicalThing ;
 	owl:equivalentClass [
 		a owl:Class ;
 		owl:intersectionOf (
@@ -1422,10 +1413,8 @@ gist:OrderedMember
 gist:Organization
 	a owl:Class ;
 	owl:disjointWith
-		gist:PhysicalIdentifiableItem ,
-		gist:PhysicalSubstance ,
-		gist:SchemaMetaData ,
-		gist:UnitOfMeasure
+		gist:PhysicalThing ,
+		gist:SchemaMetaData
 		;
 	skos:definition "A structured entity formed to achieve specific goals, typically involving members with defined roles."^^xsd:string ;
 	skos:example "Legal entities like companies; non-legal entities like clubs, committees, or departments."^^xsd:string ;
@@ -1567,10 +1556,7 @@ gist:PhysicalThing
 		gist:PhysicalIdentifiableItem
 		gist:PhysicalSubstance
 	) ;
-	owl:disjointWith
-		gist:Template ,
-		gist:UnitOfMeasure
-		;
+	owl:disjointWith gist:UnitOfMeasure ;
 	owl:equivalentClass [
 		a owl:Class ;
 		owl:intersectionOf (
