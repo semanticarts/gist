@@ -1,0 +1,54 @@
+@prefix : <https://example.org/test/> .
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix gistd: <https://w3id.org/semanticarts/ns/data/gist/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xs: <http://www.w3.org/2001/XMLSchema#> .
+
+:v15_Test_Data {
+    # Issue 693
+    :APayment gist:isRecordedAt "2026-01-15T10:00:00Z"^^xs:dateTime .
+
+    # Issue 954
+    :ASecret gist:encryptedText "c2VjcmV0" .
+
+    # Issue 1016
+    :AMeeting gist:occursIn :SomeRegion .
+    :AConcert gist:occursIn :SomeVenue .
+    :SomeVenue skos:prefLabel "Some Venue" .
+
+    # Issue 1241
+    :ACheckingAccount a gist:Account ; gist:hasMagnitude :ABalance .
+    :ABalance a gist:Magnitude ; gist:hasAspect gistd:_Aspect_financial_balance .
+    :ASavingsAccount a gist:Account .
+
+    # Issue 1255
+    :AWidgetSpec a gist:CatalogItem .
+    :AWidgetBundle a gist:BundledCatalogItem .
+    :AnOffer a gist:Offer ;
+        gist:offersToProvide :AWidgetSpec ;
+        gist:offersToReceive :SomeCash .
+
+    # Issue 1368
+    :SomeLocation a gist:GeoLocation .
+
+    # Issue 1380
+    :SomeBuilding a gist:Building .
+    :SomeLandmark a gist:Landmark .
+    :English a gist:Language .
+    :AVaccine gist:prevents :ADisease .
+
+    # Issue 1417
+    :AnAssignment gist:isAssignmentOf :SomeTask .
+
+    # Issue 1460
+    :AContingentEvent a gist:ContingentEvent .
+}
+
+:v15_Other_Graph {
+    # Issue 1241: balance asserted in a different graph than the account type
+    :ASavingsAccount gist:hasBalance :ASavingsBalance .
+}
+
+# Issue 1016: type asserted in the default graph rather than the named graph
+:SomeRegion a gist:GeoRegion .

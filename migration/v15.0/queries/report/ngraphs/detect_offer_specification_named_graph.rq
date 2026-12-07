@@ -1,0 +1,51 @@
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+
+CONSTRUCT {
+?report a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result
+    [
+      a sh:ValidationResult ;
+      sh:focusNode ?offer ;
+      sh:resultPath ?property ;
+      sh:value ?spec ;
+      sh:resultMessage ?error ;
+      sh:resultSeverity sh:Warning ;
+      sh:sourceConstraintComponent <urn:constraint:class-violation>
+    ] .
+}
+WHERE {
+  # Issue 1255
+  # The gist:offersToProvide and gist:offersToReceive restrictions on gist:Offer
+  # now reference gist:DeliverableSpecification. No inference is applied, so
+  # objects are accepted only if explicitly typed as one of the classes below,
+  # or as a class declared to be a subclass of one of them.
+  VALUES ?property {
+    gist:offersToProvide
+    gist:offersToReceive
+  }
+  graph ?g { ?offer ?property ?spec }
+  FILTER NOT EXISTS {
+    VALUES ?deliverable {
+      gist:DeliverableSpecification
+      gist:BundledDeliverableSpecification
+      gist:ServiceSpecification
+      # Pre-v15 names, in case the class replacement has not been run yet
+      gist:CatalogItem
+      gist:BundledCatalogItem
+    }
+    # The type declaration can be in another graph or the default graph
+    { graph ?g1 { ?spec a ?type } } UNION { ?spec a ?type }
+    # Subclass declarations can be in any named graph or the default graph
+    FILTER(?type = ?deliverable
+        || EXISTS { ?type rdfs:subClassOf+ ?deliverable }
+        || EXISTS { graph ?g2 { ?type rdfs:subClassOf+ ?deliverable } })
+  }
+  BIND(<urn:class-violation-validation-report> as ?report)
+  BIND(CONCAT("Object of gist:",
+      REPLACE(STR(?property), '^.*[/#]', ''),
+      " is not typed as gist:DeliverableSpecification. ",
+      "Review release notes for information about the changes.") as ?error)
+}

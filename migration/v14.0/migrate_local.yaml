@@ -21,7 +21,7 @@ actions:
   - action: "transform"
     message: "Replace classes in default graph."
     tool: "replace-classes"
-    source: "{output}"
+    source: "{input}"
     target: "{output}"
     includes:
       - "*.ttl"

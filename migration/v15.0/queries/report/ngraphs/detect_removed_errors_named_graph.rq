@@ -1,0 +1,50 @@
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+prefix gistd: <https://w3id.org/semanticarts/ns/data/gist/>
+
+CONSTRUCT {
+?report a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result
+    [
+      a sh:ValidationResult ;
+      sh:focusNode ?deleted ;
+      sh:resultMessage ?error ;
+      sh:resultSeverity sh:Violation ;
+      sh:sourceConstraintComponent <urn:constraint:removed-entity>
+    ] .
+}
+WHERE {
+  {
+    select distinct ?deleted where {
+      values ?deleted {
+        # Issue 954
+        gist:encryptedText
+
+        # Issue 1460
+        gist:ContingentEvent
+
+        # Issue 1241
+        gistd:_Aspect_financial_balance
+
+        # Issue 1380
+        gist:Building
+        gist:Landmark
+        gist:Language
+        gist:SchemaMetadata
+        gist:prevents
+      }
+      {
+          graph ?g { ?s ?deleted ?o }
+      } UNION {
+          graph ?g { ?s ?p ?deleted }
+      } UNION {
+          graph ?g { ?deleted ?p ?o }
+      }
+    }
+  }
+  BIND(<urn:deleted-entity-validation-report> as ?report)
+  BIND(CONCAT("Removed entity ",
+      REPLACE(STR(?deleted), '^.*[/#]', ''), " referenced in data. ",
+      "Review release notes for information about the changes.") as ?error)
+}

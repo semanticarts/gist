@@ -1,0 +1,38 @@
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+
+CONSTRUCT {
+?report a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result
+    [
+      a sh:ValidationResult ;
+      sh:focusNode ?account ;
+      sh:resultPath gist:hasBalance ;
+      sh:resultMessage ?error ;
+      sh:resultSeverity sh:Violation ;
+      sh:sourceConstraintComponent <urn:constraint:missing-balance>
+    ] .
+}
+WHERE {
+  # Issue 1241
+  # gist:Account is now defined by a gist:hasBalance restriction rather than
+  # a gist:hasMagnitude with aspect gistd:_Aspect_financial_balance.
+  {
+    select distinct ?account where {
+      graph ?g { ?account a ?type }
+      # Subclass declarations can be in any named graph or the default graph
+      FILTER(?type = gist:Account
+          || EXISTS { ?type rdfs:subClassOf+ gist:Account }
+          || EXISTS { graph ?g2 { ?type rdfs:subClassOf+ gist:Account } })
+      # The balance can be in any named graph or the default graph
+      FILTER NOT EXISTS {
+        { graph ?g1 { ?account gist:hasBalance ?balance } } UNION { ?account gist:hasBalance ?balance }
+      }
+    }
+  }
+  BIND(<urn:missing-balance-validation-report> as ?report)
+  BIND(CONCAT("Instance of gist:Account has no gist:hasBalance. ",
+      "Review release notes for information about the changes.") as ?error)
+}

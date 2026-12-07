@@ -1,0 +1,91 @@
+bundle: gist-v15.0-migration
+variables:
+  action_queries_path_default: "./queries/action/default"
+  action_queries_path_ngraphs: "./queries/action/ngraphs"
+  reporting_queries_path_default: "./queries/report/default"
+  reporting_queries_path_ngraphs: "./queries/report/ngraphs"
+  endpoint: "<SPARQL_UPDATE_URI>"
+  update_endpoint: "{endpoint}"
+  user: "UPDATE_USER"
+  password: "UPDATE_PASSWORD"
+  report: "./reports"
+
+actions:
+  # ngraphs
+  - action: "sparql"
+    message: "Replace classes in named graphs."
+    query: "{action_queries_path_ngraphs}/replaceClassesInNamedGraphs.rq"
+    endpoint:
+      query_uri: "{endpoint}"
+      update_uri: "{update_endpoint}"
+      user: "{user}"
+      password: "{password}"
+
+  - action: "sparql"
+    message: "Replace properties in named graphs."
+    query: "{action_queries_path_ngraphs}/replacePropertiesInNamedGraphs.rq"
+    endpoint:
+      query_uri: "{endpoint}"
+      update_uri: "{update_endpoint}"
+      user: "{user}"
+      password: "{password}"
+
+  # default
+  - action: "sparql"
+    message: "Replace classes in default graph."
+    query: "{action_queries_path_default}/replaceClassesInDefaultGraph.rq" 
+    endpoint:
+      query_uri: "{endpoint}"
+      update_uri: "{update_endpoint}"
+      user: "{user}"
+      password: "{password}"
+
+  - action: "sparql"
+    message: "Replace properties in default graph."
+    query: "{action_queries_path_default}/replacePropertiesInDefaultGraph.rq"
+    endpoint:
+      query_uri: "{endpoint}"
+      update_uri: "{update_endpoint}"
+      user: "{user}"
+      password: "{password}"
+
+  # validation
+  # default
+  - action: "verify"
+    message: "Check the default graph for other items that should be reviewed."
+    type: "construct"
+    inference: "none"
+    stopOnFail: false
+    target: "{report}"
+    endpoint:
+      query_uri: "{endpoint}"
+      user: "{user}"
+      password: "{password}"
+    queries:
+      source: "{reporting_queries_path_default}/"
+      includes:
+        - "detect_removed_errors_default_graph.rq"
+        - "detect_occurs_in_range_default_graph.rq"
+        - "detect_offer_specification_default_graph.rq"
+        - "detect_account_balance_default_graph.rq"
+
+  # ngraphs
+  - action: "verify"
+    message: "Check named graphs for other items that should be reviewed."
+    type: "construct"
+    inference: "none"
+    stopOnFail: false
+    target: "{report}"
+    endpoint:
+      query_uri: "{endpoint}"
+      user: "{user}"
+      password: "{password}"
+    queries:
+      source: "{reporting_queries_path_ngraphs}/"
+      includes:
+        - "detect_removed_errors_named_graph.rq"
+        - "detect_occurs_in_range_named_graph.rq"
+        - "detect_offer_specification_named_graph.rq"
+        - "detect_account_balance_named_graph.rq"
+
+

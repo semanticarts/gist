@@ -1,0 +1,24 @@
+# replace renamed properties in the default graph
+
+prefix gist:  <https://w3id.org/semanticarts/ns/ontology/gist/>
+
+# test
+select ?s ?o ?oldProperty ?newProperty
+
+# update graph
+# delete {?s ?oldProperty ?o .}
+# insert {?s ?newProperty ?o .}
+
+where {
+
+#  input
+
+  values (?oldProperty       ?newProperty) {
+    (gist:isRecordedAt       gist:recordedDateTime) # Issue 693
+    # Issue 1417: disabled pending confirmation that gist:isAssignmentOf is
+    # renamed rather than kept alongside gist:hasAssignee
+    # (gist:isAssignmentOf     gist:hasAssignee)
+  }
+
+  {?s ?oldProperty ?o.}
+}
