@@ -1,0 +1,29 @@
+# replace classes in named graphs
+# note: also create your own categories for the different types and uses of addresses
+
+prefix gist:  <https://w3id.org/semanticarts/ns/ontology/gist/>
+prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# test
+select ?g ?s ?oldClass ?newClass
+
+# update graph
+# delete {graph ?g {?s rdf:type ?oldClass .}}
+# insert {graph ?g {?s rdf:type ?newClass .}}
+
+
+where {
+
+    values (?oldClass   ?newClass) {
+        (gist:GeoLocation         gist:GeoSpatialObject)                # Issue 1368
+        (gist:CatalogItem         gist:DeliverableSpecification)        # Issue 1255
+        (gist:BundledCatalogItem  gist:BundledDeliverableSpecification) # Issue 1255
+    }
+
+# triples in named graphs
+
+    graph ?g {?s rdf:type ?oldClass}
+
+}
+
+
