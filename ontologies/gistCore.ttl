@@ -589,11 +589,35 @@ gist:DegreeOfCommitment
 
 gist:DeliverableSpecification
 	a owl:Class ;
-	rdfs:subClassOf gist:Specification ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+			gist:Specification
+			[
+				a owl:Class ;
+				owl:unionOf (
+					[
+						a owl:Restriction ;
+						owl:onProperty [
+							owl:inverseOf gist:offersToProvide ;
+						] ;
+						owl:someValuesFrom gist:Offer ;
+					]
+					[
+						a owl:Restriction ;
+						owl:onProperty [
+							owl:inverseOf gist:offersToReceive ;
+						] ;
+						owl:someValuesFrom gist:Offer ;
+					]
+				) ;
+			]
+		) ;
+	] ;
 	skos:definition "A description of a product or service to be delivered, given in a sufficient level of detail that a receiver can determine whether delivery constituted discharge of the obligation to deliver."^^xsd:string ;
 	skos:prefLabel "Deliverable Specification"^^xsd:string ;
 	skos:scopeNote
-		"In short, an unambiguous characterization of what it is that a potential consumer is entitled to receive."^^xsd:string ,
+		"In short, an unambiguous characterization of what is being bought or sold."^^xsd:string ,
 		"May be identified by a Stock Keeping Unit (SKU)."^^xsd:string
 		;
 	.
@@ -1124,7 +1148,10 @@ gist:Magnitude
 	skos:definition "The amount of a measurable characteristic (aspect)."^^xsd:string ;
 	skos:example "A model of car could have a wheelbase of 113.2 inches. In this example, the aspect is wheelbase, the unit of measure is inch, and the numeric value is 113.2."^^xsd:string ;
 	skos:prefLabel "Magnitude"^^xsd:string ;
-	skos:scopeNote "An accuracy can be assigned to a magnitude using the property has accuracy."^^xsd:string ;
+	skos:scopeNote
+		"An accuracy can be assigned to a magnitude using the property hasAccuracy."^^xsd:string ,
+		"Conceptually, magnitudes are uniquely identified by their aspect, unit of measure, and numeric value. Two magnitudes that share all three of these values are conceptually identical regardless of whether the identity is formally specified."^^xsd:string
+		;
 	.
 
 gist:MediaType
@@ -1652,9 +1679,32 @@ gist:RenderedContent
 
 gist:Requirement
 	a owl:Class ;
-	rdfs:subClassOf gist:Intention ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+			gist:Intention
+			[
+				a owl:Class ;
+				owl:unionOf (
+					[
+						a owl:Restriction ;
+						owl:onProperty gist:prohibits ;
+						owl:someValuesFrom gist:Behavior ;
+					]
+					[
+						a owl:Restriction ;
+						owl:onProperty gist:requires ;
+						owl:someValuesFrom gist:Behavior ;
+					]
+				) ;
+			]
+		) ;
+	] ;
 	skos:definition "The obligation of a person or organization to behave in a certain way."^^xsd:string ;
-	skos:example "In the US, drivers must drive on the right side of the road."^^xsd:string ;
+	skos:example
+		"An unauthorized person must not trespass on private property."^^xsd:string ,
+		"In the US, drivers must drive on the right side of the road."^^xsd:string
+		;
 	skos:prefLabel "Requirement"^^xsd:string ;
 	.
 
@@ -1938,7 +1988,8 @@ gist:TimeInterval
 	skos:prefLabel "Time Interval"^^xsd:string ;
 	skos:scopeNote
 		"An ongoing state of affairs with an unknown end time in the future cannot be a time interval; e.g. the lifespan of a living person cannot be a time interval, as the end time is unknown."^^xsd:string ,
-		"This is distinct from a duration, which describes how long a time interval lasts (e.g., one hour; 3 days; 22 minutes)."^^xsd:string
+		"This is distinct from a duration, which describes how long a time interval lasts (e.g., one hour; 3 days; 22 minutes)."^^xsd:string ,
+		"Time intervals are uniquely identified by their start and end times; two intervals with the same start and end datetimes are conceptually identical, regardless of whether the identity is formally specified."^^xsd:string
 		;
 	.
 
@@ -2978,6 +3029,25 @@ gist:isMadeUpOf
 	skos:prefLabel "is made up of"^^xsd:string ;
 	.
 
+gist:isManifestationOf
+	a owl:ObjectProperty ;
+	skos:definition "Relates a concrete thing to the knowledge concept that it is conceptualized as."^^xsd:string ;
+	skos:example
+		"A specific chemical reaction occurrence is a manifestation of the concept of that chemical reaction, such as rusting of iron or synthesis of water."^^xsd:string ,
+		"A specific mouse is a manifestation of the mouse species."^^xsd:string ,
+		"An amount of water is a manifestation of the concept of water."^^xsd:string ,
+		"An event of a specific person having a headache is a manifestation of the symptom headache."^^xsd:string ,
+		"Negative example: a symptom is a manifestation of a disease. Both symptom and disease are abstractions."^^xsd:string
+		;
+	skos:prefLabel "is manifestation of"^^xsd:string ;
+	skos:scopeNote "Manifestations of a knowledge concept are the concrete things that give rise to the concept when they are experienced or studied."^^xsd:string ;
+	gist:domainIncludes
+		gist:PhysicalEvent ,
+		gist:PhysicalThing
+		;
+	gist:range gist:KnowledgeConcept ;
+	.
+
 gist:isMemberOf
 	a owl:ObjectProperty ;
 	skos:definition "Relates a member individual to the thing, such as a collection or organization, that it is a member of."^^xsd:string ;
@@ -3285,22 +3355,6 @@ gist:precedes
 		"This is the transitive version of gist:precedesDirectly."^^xsd:string ,
 		"Typically this predicate would be used asymmetrically and irreflexively, but the ontology does not formalize this."^^xsd:string
 		;
-	.
-
-gist:isManifestationOf
-	a owl:ObjectProperty ;
-	skos:definition "Relates a concrete thing to the knowledge concept that it is conceptualized as."^^xsd:string ;
-	skos:prefLabel "is manifestation of"^^xsd:string ;
-	gist:domainIncludes gist:PhysicalThing , gist:PhysicalEvent ;
-	gist:range gist:KnowledgeConcept ;
-	skos:example
-		"A specific mouse is a manifestation of the mouse species.",
-		"A specific chemical reaction occurrence is a manifestation of the concept of that chemical reaction, such as rusting of iron or synthesis of water.",
-		"An amount of water is a manifestation of the concept of water.",
-		"An event of a specific person having a headache is a manifestation of the symptom headache.",
-		"Negative example: a symptom is a manifestation of a disease. Both symptom and disease are abstractions."
-		;
-	skos:scopeNote "Manifestations of a knowledge concept are the concrete things that give rise to the concept when they are experienced or studied." ;
 	.
 
 gist:precedesDirectly
