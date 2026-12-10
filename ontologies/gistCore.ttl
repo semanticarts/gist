@@ -181,6 +181,22 @@ gist:Agreement
 	skos:scopeNote "While an agreement has two or more parties, and contains commitments which bind those parties, it will not always be necessary to instantiate each individual commitment."^^xsd:string ;
 	.
 
+gist:AllDisjointAxiom
+	a owl:AllDisjointClasses ;
+	owl:members (
+		gist:Category
+		gist:Event
+		gist:GeoSpatialObject
+		gist:KnowledgeConcept
+		gist:Magnitude
+		gist:Organization
+		gist:Template
+		gist:TemporalRelation
+		gist:TimeInterval
+		gist:UnitOfMeasure
+	) ;
+	.
+
 gist:Aspect
 	a owl:Class ;
 	rdfs:subClassOf gist:KnowledgeConcept ;
@@ -281,17 +297,6 @@ gist:Category
 			) ;
 		] ;
 	] ;
-	owl:AllDisjointClasses (
-		gist:Event
-		gist:GeoSpatialObject
-		gist:KnowledgeConcept
-		gist:Magnitude
-		gist:Organization
-		gist:Template
-		gist:TemporalRelation
-		gist:TimeInterval
-		gist:UnitOfMeasure
-	) ;
 	owl:disjointWith gist:PhysicalThing ;
 	skos:definition "A concept or label used to categorize other instances without specifying any formal semantics."^^xsd:string ;
 	skos:example "Tags used in folksonomies; formal definitions from other systems."^^xsd:string ;
