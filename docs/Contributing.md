@@ -63,13 +63,13 @@
 
 - Clone the [gist GitHub repository](https://github.com/semanticarts/gist.git).
 
-- Run the script `./tools/setup.cmd`. This script will work on Windows, Linux, and Mac. Among other things, it copies the `./tools/pre-commit` hook into `./.git/hooks`, which means it will run before every commit you make to the repository.
+- Run the script `./tools/setup.cmd`. This script will work on Windows, Linux, and Mac. Among other things, it copies the `./tools/pre-commit` hook into `./.git/hooks`, which means it will run before every commit you make to the repository. It also downloads the serializer, `rdf-toolkit.jar`, into `./tools/serializer` if it is not already there; the jar is not stored in the repository. On Windows, this requires [Git for Windows](https://gitforwindows.org/), which provides the `bash` used to run the download.
 - Check to make sure that the pre-commit hook has been copied to `./.git/hooks` and is executable.
 
 When you make a commit, the pre-commit hook:
 
 - Prevents commits to the `develop` and `main` branches.
-- Runs the serializer in `./tools/serializer`. This converts files into a standard Turtle format in order to remove noise in the diffs. Use only the pre-approved version of `rdf-toolkit.jar` in this directory, rather than another version that you may have elsewhere on your local drive.
+- Runs the serializer in `./tools/serializer`. This converts files into a standard Turtle format in order to remove noise in the diffs. Use only the pre-approved version of `rdf-toolkit.jar` in this directory, rather than another version that you may have elsewhere on your local drive. The approved version and its SHA-256 checksum are pinned in `./tools/download-rdf-toolkit.sh`, which verifies the download.
 - Note: Any PR containing unserialized commits will be returned for correction.
 
 ## Submitting a Pull Request (PR)
