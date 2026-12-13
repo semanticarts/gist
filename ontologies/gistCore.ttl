@@ -710,7 +710,7 @@ gist:EvaluationTaskTemplate
 					[
 						a owl:Restriction ;
 						owl:onProperty gist:precedesDirectlyIfTrue ;
-						owl:someValuesFrom owl:TaskTemplate ;
+						owl:someValuesFrom gist:TaskTemplate ;
 					]
 					[
 						a owl:Restriction ;
