@@ -2938,7 +2938,10 @@ gist:hasOutput
 		gist:Task ,
 		gist:TaskTemplate
 		;
-	gist:rangeIncludes gist:Specification ;
+	gist:rangeIncludes
+		gist:Specification ,
+		gist:PhysicalThing
+		;
 	.
 
 gist:hasParticipant
