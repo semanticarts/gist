@@ -2931,7 +2931,7 @@ gist:hasNavigationalParent
 gist:hasOutput
 	a owl:ObjectProperty ;
 	skos:definition "Relates something, such as a system, process, workflow, task, or task template, to something that it yields or is designed to yield as a result of its operation or execution."^^xsd:string ;
-	skos:example "Approvals and an edited document are output from a publication workflow."^^xsd:string ;
+	skos:example "Approvals and an edited document are output from a publication workflow."^^xsd:string, "Cake made in a baking session."^^xsd:string ;
 	skos:prefLabel "has output"^^xsd:string ;
 	gist:domainIncludes
 		gist:System ,
