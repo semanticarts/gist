@@ -13,7 +13,7 @@ gist is free and open to the public under the [Creative Commons Attribution 4.0 
 
 gist is an [OWL 2 DL](https://www.w3.org/TR/owl2-overview/) ontology. Our repository files are serialized in [Turtle](https://www.w3.org/TR/turtle/) (.ttl) format. The released version also includes RDF/XML and JSON-LD serializations.
 
-For a visual overview of gist's coverage, see [The Periodic Table of gist](https://www.semanticarts.com/gist/).
+gist documentation is available at [https://semanticarts.github.io/gist-doc/](https://semanticarts.github.io/gist-doc/). For a visual overview of gist's coverage, see [The Periodic Table of gist](https://www.semanticarts.com/gist/).
 
 ## gist Community
 
@@ -84,7 +84,7 @@ We provide a number of resources for learning more about gist.
 
 ### The gist-doc Repository
 
-Extensive documentation of gist is available in the [gist-doc repository](https://github.com/semanticarts/gist-doc). This repository contains documentation of the [Semantic Arts gist minimalist upper ontology](https://github.com/semanticarts/gist/tree/master) in three formats: narrative, graphical, and WIDOCO-style.
+Extensive documentation of gist is available at [https://semanticarts.github.io/gist-doc/](https://semanticarts.github.io/gist-doc/)]. This site contains documentation of the [Semantic Arts gist minimalist upper ontology](https://github.com/semanticarts/gist/tree/master) in three formats: narrative, graphical, and WIDOCO-style.
 
 - **gist Constellations (eBook)**
   - The organization of the eBook is based around the idea of 'constellations' of classes and predicates that deal with related concepts.
