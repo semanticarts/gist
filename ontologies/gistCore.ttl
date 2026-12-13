@@ -2892,7 +2892,7 @@ gist:hasIncumbent
 gist:hasInput
 	a owl:ObjectProperty ;
 	skos:definition "Relates something, such as a system, process, workflow, task, or task template, to something that it receives or is designed to receive for processing, evaluation, or transformation."^^xsd:string ;
-	skos:example "A document is entered into a publication approval workflow."^^xsd:string ;
+	skos:example "A document is entered into a publication approval workflow."^^xsd:string, "Cake ingredients used for a baking session."^^xsd:string ;
 	skos:prefLabel "has input"^^xsd:string ;
 	gist:domainIncludes
 		gist:System ,
