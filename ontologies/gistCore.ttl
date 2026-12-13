@@ -2899,7 +2899,10 @@ gist:hasInput
 		gist:Task ,
 		gist:TaskTemplate
 		;
-	gist:rangeIncludes gist:Specification ;
+	gist:rangeIncludes
+		gist:Specification ,
+		gist:PhysicalThing
+		;
 	.
 
 gist:hasMagnitude
