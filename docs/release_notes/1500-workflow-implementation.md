@@ -9,7 +9,7 @@
   - `gist:EvaluationTaskTemplate`
   - `gist:WorkflowDefinition`
   - `gist:WorkflowExecution`
-  - `gist:evalutes`
+  - `gist:evaluates`
   - `gist:hasInput`
   - `gist:hasOutput`
   - `gist:isExecutedBy`
