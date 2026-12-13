@@ -731,7 +731,7 @@ gist:EvaluationTaskTemplate
 	skos:prefLabel "Evaluation Task Template"^^xsd:string ;
 	skos:scopeNote
 		"An evaluation task template could in theory define a next step for only one value of the condition, in the case where the workflow ends on the other value. In practice, it may be better to define both values to make completion of the workflow explicit."^^xsd:string ,
-		"There is no corresponding subclass of gist:Task defined for the evaluation of the condition. The task is inferred to involve an evaluation, and of which condition, by the template it is based on."^^xsd:string
+		"There is no corresponding subclass of gist:Task defined for the evaluation of the condition. The task is inferred to involve an evaluation, and of which condition, by the template it is based on. The truth value of the condition can be inferred from the step that was executed following the evaluation of the condition."^^xsd:string
 		;
 	.
 
