@@ -28,8 +28,12 @@ if [ -f "${DEST}" ]; then
         echo "rdf-toolkit.jar v${VERSION} already present at ${DEST}"
         exit 0
     fi
-    echo "WARNING: existing file checksum mismatch; downloading again" >&2
-    rm -f "${DEST}"
+    # Keep the mismatched file rather than deleting it, in case it is a
+    # different version the user wants to keep.
+    BACKUP="${DEST}.bak"
+    mv -f "${DEST}" "${BACKUP}"
+    echo "WARNING: ${DEST} is not rdf-toolkit v${VERSION} (checksum mismatch);" >&2
+    echo "         moved it to ${BACKUP} and downloading v${VERSION}" >&2
 fi
 
 echo "Downloading rdf-toolkit v${VERSION}..."
