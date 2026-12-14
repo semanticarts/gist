@@ -4,3 +4,5 @@
 *.orig
 **/*venv
 catalog-v001.xml
+tools/serializer/rdf-toolkit.jar
+tools/serializer/rdf-toolkit.jar.bak

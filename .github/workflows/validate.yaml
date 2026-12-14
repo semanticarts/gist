@@ -13,6 +13,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Download rdf-toolkit
+        run: bash tools/download-rdf-toolkit.sh
       - name: Install onto-tool
         run: |
           python -m pip install --upgrade pip
