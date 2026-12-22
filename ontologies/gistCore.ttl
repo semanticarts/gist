@@ -1971,79 +1971,66 @@ gist:UnitGroup
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfAmpere ;
 				owl:someValuesFrom xsd:decimal ;
-			 
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfBit ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfCandela ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfKelvin ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfKilogram ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfMeter ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfMole ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfNumber ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfOther ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfRadian ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfSecond ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfSteradian ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:exponentOfUSDollar ;
-				owl:onDataRange xsd:decimal ;
-				owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom xsd:decimal ;
 			]
 		) ;
 	] ;
