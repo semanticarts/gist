@@ -67,6 +67,13 @@ gistd:_Aspect_area
 	skos:prefLabel "area"^^xsd:string ;
 	.
 
+gistd:_Aspect_balance
+	a gist:Aspect ;
+	skos:definition "The aspect balance."^^xsd:string ;
+	skos:editorialNote "This instance has been duplicated from reference data so it can be used in property restrictions."^^xsd:string ;
+	skos:prefLabel "balance"^^xsd:string ;
+	.
+
 gistd:_Aspect_duration
 	a gist:Aspect ;
 	skos:definition "The aspect duration."^^xsd:string ;
@@ -121,7 +128,7 @@ gist:Account
 				owl:someValuesFrom [
 					a owl:Restriction ;
 					owl:onProperty gist:hasAspect ;
-					owl:hasValue gistd:_Aspect_financial_balance ;
+					owl:hasValue gistd:_Aspect_balance ;
 				] ;
 			]
 		) ;
