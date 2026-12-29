@@ -723,7 +723,7 @@ gist:EvaluationTaskTemplate
 			]
 		) ;
 	] ;
-	skos:definition "A task template in a branching workflow that evaluates a boolean condition and specifies what the next step is based on its truth value."^^xsd:string ;
+	skos:definition "A task template in a branching workflow that evaluates a Boolean condition and specifies the next step based on its truth value."^^xsd:string ;
 	skos:example "A step in a recipe for baking a cake involves evaluating whether a toothpick inserted into the center of the cake comes out clean. If true, the cake is done and is placed on a cooling rack; if false, it goes back into the oven."^^xsd:string ;
 	skos:prefLabel "Evaluation Task Template"^^xsd:string ;
 	skos:scopeNote
@@ -2110,7 +2110,7 @@ gist:WorkflowDefinition
 			]
 		) ;
 	] ;
-	skos:definition "A typically sequential collection of task templates describing how work is organized and progresses from start to finish."^^xsd:string ;
+	skos:definition "A sequential collection of task definitions describing how work is organized and progresses from start to finish."^^xsd:string ;
 	skos:example
 		"A publication workflow consisting of editorial review, copy editing, various types of approval, preparation of a final version for print or digital storage, and distribution."^^xsd:string ,
 		"A time-off request process in which an employee submits a request, the manager reviews and approves or denies it, and payroll or scheduling updates automatically."^^xsd:string
