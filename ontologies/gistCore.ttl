@@ -2143,7 +2143,7 @@ gist:WorkflowExecution
 	skos:prefLabel "Workflow Execution"^^xsd:string ;
 	skos:scopeNote
 		"A workflow execution based on a workflow definition which is an ordered collection does not itself require formal ordering of its parts through the proxy mechanism. We simply record the order in which the tasks were actually executed, either via dates, gist:sequence, or gist:precedesDirectly."^^xsd:string ,
-		"Considerations of granularity apply to workflow execution as to workflow definition; see scope note on gist:WorkflowDefinition."^^xsd:string ,
+		"Considerations of granularity apply to workflow execution as well as to workflow definition; see scope note on gist:WorkflowDefinition."^^xsd:string ,
 		"Like other tasks, workflow executions may accrete information over time. For example, it may be planned in advance with unknown dates and assignees, then acquire planned dates and an assignee, dates may be revised, and finally it is executed at an actual time and place."^^xsd:string ,
 		"The workflow execution can have explicit or inferred start and end datetimes in addition to the start and end datetimes of its component tasks: the start datetime is the start datetime of the first task executed, and the end datetime is the end datetime of the last task executed."^^xsd:string
 		;
@@ -2453,7 +2453,7 @@ gist:endDateTime
 
 gist:evaluates
 	a owl:ObjectProperty ;
-	skos:definition "Relates something to something else whose value or truth value it determines or is designed to determine."^^xsd:string ;
+	skos:definition "Relates something to something else, such as a condition, whose value or truth value it determines or is designed to determine."^^xsd:string ;
 	skos:example
 		"A step in a recipe for baking a cake involves evaluating whether a toothpick inserted into the center of the cake comes out clean. If true, the cake is done and is placed on a cooling rack; if false, it goes back into the oven."^^xsd:string ,
 		"An algorithm evaluates an expression; a person evaluates a proposal; a system evaluates compliance with a set of requirements."^^xsd:string
@@ -2933,7 +2933,7 @@ gist:hasOutput
 	skos:definition "Relates something, such as a system, process, workflow, task, or task template, to something that it yields or is designed to yield as a result of its operation or execution."^^xsd:string ;
 	skos:example
 		"A cake made in a baking session."^^xsd:string ,
-		"Approvals and an edited document are output from a publication workflow."^^xsd:string
+		"Approvals and an edited document are outputs from a publication workflow."^^xsd:string
 		;
 	skos:prefLabel "has output"^^xsd:string ;
 	gist:domainIncludes
