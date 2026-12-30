@@ -69,7 +69,7 @@ gistd:_Aspect_area
 
 gistd:_Aspect_balance
 	a gist:Aspect ;
-	skos:definition "The aspect balance."^^xsd:string ;
+	skos:definition "The aspect balance, as in an account balance."^^xsd:string ;
 	skos:editorialNote "This instance has been duplicated from reference data so it can be used in property restrictions."^^xsd:string ;
 	skos:prefLabel "balance"^^xsd:string ;
 	.
