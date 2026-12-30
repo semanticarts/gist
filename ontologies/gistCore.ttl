@@ -1069,7 +1069,7 @@ gist:LivingThing
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:birthDate ;
-				owl:someValuesFrom xsd:dateTIme ;
+				owl:someValuesFrom xsd:dateTime ;
 			]
 		) ;
 	] ;
