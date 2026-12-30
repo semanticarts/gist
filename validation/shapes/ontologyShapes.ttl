@@ -50,6 +50,7 @@ gshapes:InstanceShape
 			[
 				sh:in (
 					owl:AllDifferent
+					owl:AllDisjointClasses
 					owl:AnnotationProperty
 					owl:AsymmetricProperty
 					owl:Class
