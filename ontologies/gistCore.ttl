@@ -367,6 +367,27 @@ gist:Composite
 		;
 	.
 
+gist:Condition
+	a owl:Class ;
+	rdfs:subClassOf
+		gist:Specification ,
+		[
+			a owl:Restriction ;
+			owl:onProperty [
+				owl:inverseOf gist:evaluates ;
+			] ;
+			owl:someValuesFrom owl:Thing ;
+		]
+		;
+	skos:definition "A specification of circumstances whose satisfaction can be evaluated."^^xsd:string ;
+	skos:example "A step in a recipe for baking a cake involves evaluating whether a toothpick inserted into the center of the cake comes out clean. If true, the cake is done and is placed on a cooling rack; if false, it goes back into the oven."^^xsd:string ;
+	skos:prefLabel "Condition"^^xsd:string ;
+	skos:scopeNote
+		"A condition specified in a workflow definition need not be specified again in the workflow execution. Its truth value is determined in the context of a particular workflow execution and may be deduced from the execution path or recorded explicitly."^^xsd:string ,
+		"Used to model branching workflows. While a condition is semantically Boolean in nature, it may evaluate to true, false, unknown, or indeterminate, depending on the information available and the logic employed. However, the gist predicates provided to model branching workflows depend on evaluation as either true or false in order to proceed to the appropriate next step. Other predicates could be defined by the user."^^xsd:string
+		;
+	.
+
 gist:ContemporaryEvent
 	a owl:Class ;
 	owl:equivalentClass [
@@ -674,11 +695,82 @@ gist:EquipmentType
 	skos:prefLabel "Equipment Type"^^xsd:string ;
 	.
 
+gist:EvaluationTaskTemplate
+	a owl:Class ;
+	rdfs:subClassOf [
+		a owl:Restriction ;
+		owl:onProperty gist:evaluates ;
+		owl:cardinality "1"^^xsd:nonNegativeInteger ;
+	] ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+			gist:TaskTemplate
+			[
+				a owl:Class ;
+				owl:unionOf (
+					[
+						a owl:Restriction ;
+						owl:onProperty gist:precedesDirectlyIfTrue ;
+						owl:someValuesFrom gist:TaskTemplate ;
+					]
+					[
+						a owl:Restriction ;
+						owl:onProperty gist:precedesDirectlyIfFalse ;
+						owl:someValuesFrom gist:TaskTemplate ;
+					]
+					[
+						a owl:Restriction ;
+						owl:onProperty [
+							owl:inverseOf gist:providesOrderFor ;
+						] ;
+						owl:someValuesFrom [
+							a owl:Class ;
+							owl:intersectionOf (
+								gist:OrderedMember
+								[
+									a owl:Class ;
+									owl:unionOf (
+										[
+											a owl:Restriction ;
+											owl:onProperty gist:precedesDirectlyIfFalse ;
+											owl:someValuesFrom gist:OrderedMember ;
+										]
+										[
+											a owl:Restriction ;
+											owl:onProperty gist:precedesDirectlyIfTrue ;
+											owl:someValuesFrom gist:OrderedMember ;
+										]
+									) ;
+								]
+							) ;
+						] ;
+					]
+				) ;
+			]
+			[
+				a owl:Restriction ;
+				owl:onProperty gist:evaluates ;
+				owl:someValuesFrom gist:Condition ;
+			]
+		) ;
+	] ;
+	skos:definition "A task template in a branching workflow that evaluates a Boolean condition and specifies the next step based on its truth value."^^xsd:string ;
+	skos:example "A step in a recipe for baking a cake involves evaluating whether a toothpick inserted into the center of the cake comes out clean. If true, the cake is done and is placed on a cooling rack; if false, it goes back into the oven."^^xsd:string ;
+	skos:prefLabel "Evaluation Task Template"^^xsd:string ;
+	skos:scopeNote
+		"The logic behind the large union in the formal definition is as follows: A workflow definition may be modeled either as a simple collection or as an ordered collection. In a simple collection, the precedence predicates gist:precedesDirectly, gist:precedesDirectlyIfTrue, and gist:precedesDirectlyIfFalse connect the task templates themselves. In an ordered collection, the members are sequenced through ordered member proxies and the precedence predicates link the ordered members. The subclass axioms on gist:WorkflowDefinition ensure that the members of a given workflow definition are either all task templates or all ordered members."^^xsd:string ,
+		"There is no corresponding subclass of gist:Task defined for the evaluation of the condition. The task involves the evaluation of the condition specified by the evaluation task template on which it is based. The truth value of the condition may be deduced from the execution path or explicitly recorded as an output of the evaluation task."^^xsd:string ,
+		"Typically, an evaluation task template specifies a single subsequent step for each truth value of the condition. However, it may specify multiple subsequent steps, for example to support parallel execution, or no subsequent step for one truth value, indicating the end of that execution path. In practice, it may be better to make completion of the workflow explicit."^^xsd:string
+		;
+	.
+
 gist:Event
 	a owl:Class ;
 	owl:disjointWith
 		gist:KnowledgeConcept ,
 		gist:Magnitude ,
+		gist:Template ,
 		gist:TimeInterval ,
 		gist:UnitOfMeasure
 		;
@@ -892,7 +984,6 @@ gist:GovernedGeoRegion
 
 gist:GovernmentOrganization
 	a owl:Class ;
-	rdfs:subClassOf gist:Organization ;
 	owl:disjointWith gist:IntergovernmentalOrganization ;
 	owl:equivalentClass [
 		a owl:Class ;
@@ -1331,38 +1422,35 @@ gist:Offer
 
 gist:OrderedCollection
 	a owl:Class ;
-	owl:equivalentClass [
-		a owl:Class ;
-		owl:intersectionOf (
-			gist:Collection
-			[
-				a owl:Class ;
-				owl:unionOf (
-					[
-						a owl:Restriction ;
-						owl:onProperty [
-							owl:inverseOf gist:isFirstMemberOf ;
-						] ;
-						owl:someValuesFrom gist:OrderedMember ;
-					]
-					[
-						a owl:Restriction ;
-						owl:onProperty [
-							owl:inverseOf gist:isMemberOf ;
-						] ;
-						owl:cardinality "0"^^xsd:nonNegativeInteger ;
-					]
-				) ;
-			]
-			[
-				a owl:Restriction ;
-				owl:onProperty [
-					owl:inverseOf gist:isMemberOf ;
-				] ;
-				owl:allValuesFrom gist:OrderedMember ;
-			]
-		) ;
-	] ;
+	rdfs:subClassOf
+		gist:Collection ,
+		[
+			a owl:Class ;
+			owl:unionOf (
+				[
+					a owl:Restriction ;
+					owl:onProperty [
+						owl:inverseOf gist:isFirstMemberOf ;
+					] ;
+					owl:someValuesFrom gist:OrderedMember ;
+				]
+				[
+					a owl:Restriction ;
+					owl:onProperty [
+						owl:inverseOf gist:isMemberOf ;
+					] ;
+					owl:cardinality "0"^^xsd:nonNegativeInteger ;
+				]
+			) ;
+		] ,
+		[
+			a owl:Restriction ;
+			owl:onProperty [
+				owl:inverseOf gist:isMemberOf ;
+			] ;
+			owl:allValuesFrom gist:OrderedMember ;
+		]
+		;
 	skos:definition "A collection whose members are ordered in some way."^^xsd:string ;
 	skos:prefLabel "Ordered Collection"^^xsd:string ;
 	skos:scopeNote "Includes partially ordered collections as well as collections in which members occupy the same position in a 'tie.' All members of an ordered collection are ordered members."^^xsd:string ;
@@ -1370,6 +1458,31 @@ gist:OrderedCollection
 
 gist:OrderedMember
 	a owl:Class ;
+	rdfs:subClassOf
+		[
+			a owl:Restriction ;
+			owl:onProperty gist:isMemberOf ;
+			owl:allValuesFrom gist:OrderedCollection ;
+		] ,
+		[
+			a owl:Restriction ;
+			owl:onProperty gist:precedesDirectly ;
+			owl:allValuesFrom gist:OrderedMember ;
+		] ,
+		[
+			a owl:Restriction ;
+			owl:onProperty [
+				owl:inverseOf gist:precedesDirectly ;
+			] ;
+			owl:allValuesFrom gist:OrderedMember ;
+		] ,
+		[
+			a owl:Restriction ;
+			owl:onProperty gist:isMemberOf ;
+			owl:cardinality "1"^^xsd:nonNegativeInteger ;
+		]
+		;
+	owl:disjointWith gist:TaskTemplate ;
 	owl:equivalentClass [
 		a owl:Class ;
 		owl:intersectionOf (
@@ -1404,19 +1517,17 @@ gist:OrderedMember
 			[
 				a owl:Restriction ;
 				owl:onProperty gist:isMemberOf ;
-				owl:allValuesFrom gist:OrderedCollection ;
-			]
-			[
-				a owl:Restriction ;
-				owl:onProperty gist:isMemberOf ;
-				owl:cardinality "1"^^xsd:nonNegativeInteger ;
+				owl:someValuesFrom gist:OrderedCollection ;
 			]
 		) ;
 	] ;
 	skos:definition "A member of an ordered collection serving as a proxy for a real world item, which can appear in different orders in different collections. The ordered member appears in exactly one ordered collection."^^xsd:string ;
 	skos:example "A person may rank 12th in the Boston Marathon but 29th in the New York City Marathon."^^xsd:string ;
 	skos:prefLabel "Ordered Member"^^xsd:string ;
-	skos:scopeNote "An ordered member points to the real world item via the providesOrderFor property. Ordering information is represented either as a number in a sequence, or by preceding or following another ordered member."^^xsd:string ;
+	skos:scopeNote
+		"An ordered member points to the real world item via the providesOrderFor property. Ordering information is represented either as a number in a sequence, or by preceding or following another ordered member."^^xsd:string ,
+		"Disjointness with gist:TaskTemplate, in conjunction with the subclass axioms on gist:OrderedMember and gist:WorkflowDefinition, prevents mixing the two workflow ordering patterns: direct ordering of task templates and ordering through ordered member proxies."^^xsd:string
+		;
 	.
 
 gist:Organization
@@ -1625,6 +1736,7 @@ gist:ProductSpecification
 
 gist:Project
 	a owl:Class ;
+	rdfs:subClassOf gist:Composite ;
 	owl:equivalentClass [
 		a owl:Class ;
 		owl:intersectionOf (
@@ -1872,7 +1984,7 @@ gist:Task
 	skos:prefLabel "Task"^^xsd:string ;
 	skos:scopeNote
 		"Something that could potentially be executed, which is merely described but not proposed in any specific way, such as a business process for onboarding a new employee, or the steps in a recipe for making polyethylene from ethylene, is not a task but rather a task template."^^xsd:string ,
-		"This term is broader than the English word 'task,' which implies assignment, responsibility, or duty. In ordinary English going to a concert has a goal but is (generally) done for pleasure rather than out of obligation, and would not be considered a task, while according to the gist definition it is a task. The expansion of meaning is deliberate, so that anything that has a goal and can be specified by a task template is a task."^^xsd:string ,
+		"This term is broader than the English word 'task,' which implies assignment, responsibility, or duty. In ordinary English, going to a concert has a goal but is (generally) done for pleasure rather than out of obligation, and would not be considered a task, while according to the gist definition it is a task. The expansion of meaning is deliberate, so that anything that has a goal and can be specified by a task template is a task."^^xsd:string ,
 		"Use the property gist:isBasedOn to link a task back to the task template."^^xsd:string
 		;
 	.
@@ -2018,6 +2130,105 @@ gist:UnitOfMeasure
 	skos:definition "A standard amount used to measure or specify things."^^xsd:string ;
 	skos:example "An acre is a unit for measuring area."^^xsd:string ;
 	skos:prefLabel "Unit of Measure"^^xsd:string ;
+	.
+
+gist:WorkflowDefinition
+	a owl:Class ;
+	rdfs:subClassOf [
+		a owl:Class ;
+		owl:unionOf (
+			[
+				a owl:Restriction ;
+				owl:onProperty [
+					owl:inverseOf gist:isMemberOf ;
+				] ;
+				owl:allValuesFrom gist:TaskTemplate ;
+			]
+			[
+				a owl:Restriction ;
+				owl:onProperty [
+					owl:inverseOf gist:isMemberOf ;
+				] ;
+				owl:allValuesFrom [
+					a owl:Class ;
+					owl:intersectionOf (
+						gist:OrderedMember
+						[
+							a owl:Restriction ;
+							owl:onProperty gist:providesOrderFor ;
+							owl:someValuesFrom gist:TaskTemplate ;
+						]
+					) ;
+				] ;
+			]
+		) ;
+	] ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+			gist:TaskTemplate
+			gist:Collection
+			[
+				a owl:Restriction ;
+				owl:onProperty [
+					owl:inverseOf gist:isMemberOf ;
+				] ;
+				owl:someValuesFrom [
+					a owl:Class ;
+					owl:unionOf (
+						gist:TaskTemplate
+						[
+							a owl:Class ;
+							owl:intersectionOf (
+								gist:OrderedMember
+								[
+									a owl:Restriction ;
+									owl:onProperty gist:providesOrderFor ;
+									owl:someValuesFrom gist:TaskTemplate ;
+								]
+							) ;
+						]
+					) ;
+				] ;
+			]
+		) ;
+	] ;
+	skos:definition "A collection of task templates describing how work is organized and progresses from start to finish."^^xsd:string ;
+	skos:example
+		"A publication workflow consisting of editorial review, copy editing, various types of approval, preparation of a final version for print or digital storage, and distribution."^^xsd:string ,
+		"A time-off request process in which an employee submits a request, the manager reviews and approves or denies it, and payroll or scheduling updates automatically."^^xsd:string
+		;
+	skos:prefLabel "Workflow Definition"^^xsd:string ;
+	skos:scopeNote
+		"A workflow definition may be either a simple collection or an ordered collection, in which the ordered members provide order for the task templates. The latter pattern is required when task templates are reused in different orders in different workflows. Otherwise, the simpler collection pattern may suffice. In a simple collection, ordering is specified directly on the task templates using gist:sequence or gist:precedesDirectly rather than through ordered member proxies."^^xsd:string ,
+		"Because a workflow definition is itself a task template, it may have other workflows as members."^^xsd:string ,
+		"Includes intentionally designed processes, whether carried out by people or automated systems, but not naturally occurring processes."^^xsd:string ,
+		"Whether a specific process is modeled as a workflow definition or a single task template depends on the level of granularity to be captured. For example, baking a cake could be a single step in a larger workflow of preparing a dinner party, or a workflow involving breaking eggs, adding milk, mixing in dry ingredients, baking, and frosting. It is also possible to capture both levels, in which baking a cake is a workflow definition embedded in the larger workflow."^^xsd:string
+		;
+	.
+
+gist:WorkflowExecution
+	a owl:Class ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+			gist:Project
+			[
+				a owl:Restriction ;
+				owl:onProperty gist:isBasedOn ;
+				owl:someValuesFrom gist:WorkflowDefinition ;
+			]
+		) ;
+	] ;
+	skos:definition "An undertaking to carry out the tasks specified in a workflow definition."^^xsd:string ;
+	skos:example "Given a workflow definition for submitting a time-off request, an execution of this workflow occurs when a specific employee submits a time-off request for specific dates, his or her manager approves it, and it is routed to the payroll or scheduling department."^^xsd:string ;
+	skos:prefLabel "Workflow Execution"^^xsd:string ;
+	skos:scopeNote
+		"A workflow execution based on a workflow definition which is an ordered collection does not itself require formal ordering of its parts through the proxy mechanism. We simply record the order in which the tasks were actually executed, either via dates, gist:sequence, or gist:precedesDirectly."^^xsd:string ,
+		"Considerations of granularity apply to workflow execution as well as to workflow definition; see scope note on gist:WorkflowDefinition."^^xsd:string ,
+		"Like other tasks, workflow executions may accrete information over time. For example, it may be planned in advance with unknown dates and assignees, then acquire planned dates and an assignee, dates may be revised, and finally it is executed at an actual time and place."^^xsd:string ,
+		"The workflow execution can have explicit or inferred start and end datetimes in addition to the start and end datetimes of its component tasks: the start datetime is the start datetime of the first task executed, and the end datetime is the end datetime of the last task executed."^^xsd:string
+		;
 	.
 
 gist:actualEndDate
@@ -2320,6 +2531,23 @@ gist:endDateTime
 		"This property is neutral along two dimensions: precision (e.g., day, second, millisecond) and actual vs. planned. As such, it will generally not be asserted directly except in special cases (e.g., for time intervals)."^^xsd:string ,
 		"Values of predicates with different precisions can be compared since they are all formally xsd:datetimes."^^xsd:string
 		;
+	.
+
+gist:evaluates
+	a owl:ObjectProperty ;
+	skos:definition "Relates something to something else, such as a condition, whose value or truth value it determines or is designed to determine."^^xsd:string ;
+	skos:example
+		"A step in a recipe for baking a cake involves evaluating whether a toothpick inserted into the center of the cake comes out clean. If true, the cake is done and is placed on a cooling rack; if false, it goes back into the oven."^^xsd:string ,
+		"An algorithm evaluates an expression; a person evaluates a proposal; a system evaluates compliance with a set of requirements."^^xsd:string
+		;
+	skos:prefLabel "evaluates"^^xsd:string ;
+	gist:domainIncludes
+		gist:Determination ,
+		gist:EvaluationTaskTemplate ,
+		gist:Person ,
+		gist:System
+		;
+	gist:rangeIncludes gist:Condition ;
 	.
 
 gist:exponentOfAmpere
@@ -2740,6 +2968,25 @@ gist:hasIncumbent
 	skos:scopeNote "To create a temporal view, define a subclass of gist:TemporalRelation for this property (e.g., Incumbency)."^^xsd:string ;
 	.
 
+gist:hasInput
+	a owl:ObjectProperty ;
+	skos:definition "Relates something, such as a system, process, workflow, task, or task template, to something that it receives or is designed to receive for processing, evaluation, or transformation."^^xsd:string ;
+	skos:example
+		"A document is entered into a publication approval workflow."^^xsd:string ,
+		"Cake ingredients used for a baking session."^^xsd:string
+		;
+	skos:prefLabel "has input"^^xsd:string ;
+	gist:domainIncludes
+		gist:System ,
+		gist:Task ,
+		gist:TaskTemplate
+		;
+	gist:rangeIncludes
+		gist:PhysicalThing ,
+		gist:Specification
+		;
+	.
+
 gist:hasMagnitude
 	a owl:ObjectProperty ;
 	rdfs:range gist:Magnitude ;
@@ -2761,6 +3008,25 @@ gist:hasNavigationalParent
 	skos:definition "Relates a child category to a parent category in an informal (e.g., faceted) hierarchy."^^xsd:string ;
 	skos:example "Refrigerator handles are not refrigerators, but it may be useful to represent their relationship hierarchically for a faceted UI filter."^^xsd:string ;
 	skos:prefLabel "has navigational parent"^^xsd:string ;
+	.
+
+gist:hasOutput
+	a owl:ObjectProperty ;
+	skos:definition "Relates something, such as a system, process, workflow, task, or task template, to something that it yields or is designed to yield as a result of its operation or execution."^^xsd:string ;
+	skos:example
+		"A cake made in a baking session."^^xsd:string ,
+		"Approvals and an edited document are outputs from a publication workflow."^^xsd:string
+		;
+	skos:prefLabel "has output"^^xsd:string ;
+	gist:domainIncludes
+		gist:System ,
+		gist:Task ,
+		gist:TaskTemplate
+		;
+	gist:rangeIncludes
+		gist:PhysicalThing ,
+		gist:Specification
+		;
 	.
 
 gist:hasParticipant
@@ -2959,6 +3225,26 @@ gist:isDirectPartOf
 	skos:scopeNote
 		"Because the part has independent existence, there is no cascading delete."^^xsd:string ,
 		"It is safest to use this property when semantic directness is inherent in the relationship, rather than simply expressing a chosen granularity. For example, a spark plug is a direct part of an engine block; there cannot be any intermediate parts. Otherwise, there is a risk of making an isDirectPartOf assertion and then later inserting an intermediate part; this will result in making an asserted triple false even though there was no change in the world. When in doubt, use the transitive version gist:isPartOf."^^xsd:string
+		;
+	.
+
+gist:isExecutedBy
+	a owl:ObjectProperty ;
+	skos:definition "Relates something to someone or something that carries out or is designated to carry out its execution."^^xsd:string ;
+	skos:example "The vice president of research executes a publication approval task; a supervisor executes an approval of a time-off request from a direct report."^^xsd:string ;
+	skos:prefLabel "is executed by"^^xsd:string ;
+	skos:scopeNote
+		"For a task template or workflow definition, the object of this predicate might be, rather than a specific person, organization, or other agent, a description or specification of the type of agent that should carry out the task. For example, an approval task in a publication workflow must be executed by someone in the position of VP of Research; a time-off request approval must be executed by someone in a supervisory role."^^xsd:string ,
+		"gist also provides the class gist:Assignment and the predicate gist:hasAssignee to indicate someone or something designated to perform a task or activity. gist:isExecutedBy can be used when details of the assignment are either unknown or irrelevant. If more information about the assignment needs to be modeled, such as the date of assignment or the assigner, the assignment pattern should be used instead."^^xsd:string
+		;
+	gist:domainIncludes
+		gist:Task ,
+		gist:TaskTemplate
+		;
+	gist:rangeIncludes
+		gist:Organization ,
+		gist:Person ,
+		gist:System
 		;
 	.
 
@@ -3359,6 +3645,40 @@ gist:precedesDirectly
 		"If two items in an ordered collection share the same position, they both directly precede the following element."^^xsd:string ,
 		"It is safest to use this property only when the directness has a semantic correspondence with the world. Only break a direct link by inserting an intermediate item when that change corresponds to a change in the world."^^xsd:string ,
 		"Typically this predicate would be used asymmetrically and irreflexively, but the ontology does not formalize this."^^xsd:string
+		;
+	.
+
+gist:precedesDirectlyIfFalse
+	a owl:ObjectProperty ;
+	rdfs:subPropertyOf gist:precedesDirectly ;
+	skos:definition "Relates an evaluation task template or its ordered member proxy to an immediate successor in a workflow if the condition evaluates to false."^^xsd:string ;
+	skos:example "A recipe for baking a cake involves a step that evaluates whether a toothpick inserted into the center of the cake comes out clean; if it does not, the cake must go back into the oven."^^xsd:string ;
+	skos:prefLabel "precedes directly if false"^^xsd:string ;
+	skos:scopeNote "In a workflow definition, this property relates either task templates directly or their respective ordered member proxies. See the scope note on gist:EvaluationTaskTemplate."^^xsd:string ;
+	gist:domainIncludes
+		gist:EvaluationTaskTemplate ,
+		gist:OrderedMember
+		;
+	gist:rangeIncludes
+		gist:OrderedMember ,
+		gist:TaskTemplate
+		;
+	.
+
+gist:precedesDirectlyIfTrue
+	a owl:ObjectProperty ;
+	rdfs:subPropertyOf gist:precedesDirectly ;
+	skos:definition "Relates an evaluation task template or its ordered member proxy to an immediate successor in a workflow if the condition evaluates to true."^^xsd:string ;
+	skos:example "A recipe for baking a cake involves a step that evaluates whether a toothpick inserted into the center of the cake comes out clean; if it does, the cake is done and goes onto a cooling rack."^^xsd:string ;
+	skos:prefLabel "precedes directly if true"^^xsd:string ;
+	skos:scopeNote "In a workflow definition, this property relates either task templates directly or their respective ordered member proxies. See the scope note on gist:EvaluationTaskTemplate."^^xsd:string ;
+	gist:domainIncludes
+		gist:EvaluationTaskTemplate ,
+		gist:OrderedMember
+		;
+	gist:rangeIncludes
+		gist:OrderedMember ,
+		gist:TaskTemplate
 		;
 	.
 
