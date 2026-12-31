@@ -1,0 +1,85 @@
+@prefix : <https://example.org/test/> .
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix gistd: <https://w3id.org/semanticarts/ns/data/gist/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xs: <http://www.w3.org/2001/XMLSchema#> .
+
+:ABalance
+	a gist:Magnitude ;
+	gist:hasAspect gistd:_Aspect_financial_balance ;
+	.
+
+:ACheckingAccount
+	a gist:Account ;
+	gist:hasMagnitude :ABalance ;
+	.
+
+:AConcert
+	gist:occursIn :SomeVenue ;
+	.
+
+:AContingentEvent
+	a gist:ContingentEvent ;
+	.
+
+:AMeeting
+	gist:occursIn :SomeRegion ;
+	.
+
+:APayment
+	gist:isRecordedAt "2026-01-15T10:00:00Z"^^xs:dateTime ;
+	.
+
+:ASecret
+	gist:encryptedText "c2VjcmV0"^^xs:string ;
+	.
+
+:AVaccine
+	gist:prevents :ADisease ;
+	.
+
+:AWidgetBundle
+	a gist:BundledCatalogItem ;
+	.
+
+:AWidgetSpec
+	a gist:CatalogItem ;
+	.
+
+:AnAssignment
+	gist:isAssignmentOf :SomeTask ;
+	.
+
+:AnOffer
+	a gist:Offer ;
+	gist:offersToProvide :AWidgetSpec ;
+	gist:offersToReceive :SomeCash ;
+	.
+
+:English
+	a gist:Language ;
+	.
+
+:SomeBuilding
+	a gist:Building ;
+	.
+
+:SomeLandmark
+	a gist:Landmark ;
+	.
+
+:SomeLocation
+	a gist:GeoLocation ;
+	.
+
+:SomeRegion
+	a gist:GeoRegion ;
+	.
+
+:SomeVenue
+	skos:prefLabel "Some Venue"^^xs:string ;
+	.
+

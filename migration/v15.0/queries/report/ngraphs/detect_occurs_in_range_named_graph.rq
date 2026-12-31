@@ -1,0 +1,45 @@
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+
+CONSTRUCT {
+?report a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result
+    [
+      a sh:ValidationResult ;
+      sh:focusNode ?subject ;
+      sh:resultPath gist:occursIn ;
+      sh:value ?place ;
+      sh:resultMessage ?error ;
+      sh:resultSeverity sh:Warning ;
+      sh:sourceConstraintComponent <urn:constraint:range-violation>
+    ] .
+}
+WHERE {
+  # Issue 1016
+  # gist:occursIn now has rdfs:range gist:GeoSpatialObject (renamed from
+  # gist:GeoLocation in Issue 1368). No inference is applied, so objects are
+  # accepted only if explicitly typed as one of the classes below, or as a
+  # class declared to be a subclass of one of them.
+  graph ?g { ?subject gist:occursIn ?place }
+  FILTER NOT EXISTS {
+    VALUES ?geo {
+      gist:GeoSpatialObject
+      gist:GeoLocation
+      gist:GeoPoint
+      gist:GeoRegion
+      gist:GeoRoute
+      gist:GeoVolume
+    }
+    # The type declaration can be in another graph or the default graph
+    { graph ?g1 { ?place a ?type } } UNION { ?place a ?type }
+    # Subclass declarations can be in any named graph or the default graph
+    FILTER(?type = ?geo
+        || EXISTS { ?type rdfs:subClassOf+ ?geo }
+        || EXISTS { graph ?g2 { ?type rdfs:subClassOf+ ?geo } })
+  }
+  BIND(<urn:range-violation-validation-report> as ?report)
+  BIND(CONCAT("Object of gist:occursIn is not typed as gist:GeoSpatialObject. ",
+      "Review release notes for information about the changes.") as ?error)
+}
