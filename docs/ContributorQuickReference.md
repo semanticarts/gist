@@ -5,7 +5,7 @@ This is a quick reference guide to submitting a pull request (PR) to the gist Gi
 ## Set up a Local GitHub Repository
 
 - Clone the [gist GitHub repository](https://github.com/semanticarts/gist.git).
-- Run the script `./tools/setup.cmd`.
+- Run the script `./tools/setup.cmd`. This installs the pre-commit hook and downloads the serializer `./tools/serializer/rdf-toolkit.jar`, which is not stored in the repository.
 - Check to make sure that `./tools/pre-commit` has been copied to `./.git/hooks` and is executable. This ensures, among other things, that the serializer `./tools/serializer/rdf-toolkit.jar` runs before each commit. The serializer converts files into a standard Turtle format in order to remove noise in the diffs. No ontology files should be committed to the repository without running the serializer.
 
 ## Create a Working Branch

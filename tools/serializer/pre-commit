@@ -89,7 +89,7 @@ function findSerializerJar() {
   	return 0
   fi
 
-  log_error "Could not find $RDF_TOOLKIT_JAR. Please retrieve the file from the git repository. ONLY this version of the file should be used in order to prevent bogus diffs caused by mixing versions."
+  log_error "Could not find $RDF_TOOLKIT_JAR. Run tools/setup.cmd (or: bash tools/download-rdf-toolkit.sh) to download the pinned, checksum-verified version. ONLY that version of the file should be used in order to prevent bogus diffs caused by mixing versions."
 
   return 1
 }
