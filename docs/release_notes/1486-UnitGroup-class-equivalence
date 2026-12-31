@@ -1,0 +1,3 @@
+### Major Updates
+
+- Added class equivalence for `gist:UnitGroup`. Issue [#1486](https://github.com/semanticarts/gist/issues/1486).
